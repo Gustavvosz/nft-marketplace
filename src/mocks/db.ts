@@ -15,6 +15,8 @@ export interface Db {
   carts: Record<string, Cart> // por userId
   wallets: Record<string, Wallet[]> // por userId
   orders: Order[]
+  orderOwners: Record<string, string>
+  firedFlags: Record<string, boolean>
   idempotency: Record<string, IdempotencyRecord> // `${userId}:${key}`
   seq: number
 }
@@ -37,6 +39,8 @@ async function seed(scenario: string): Promise<Db> {
     carts: {},
     wallets: structuredClone(SEED_WALLETS),
     orders: [],
+    orderOwners: {},
+    firedFlags: {},
     idempotency: {},
     seq: 1,
   }
@@ -58,6 +62,10 @@ export async function getDb(): Promise<Db> {
   try {
     const raw = localStorage.getItem(KEY)
     if (raw) cache = JSON.parse(raw) as Db
+    if (cache) {
+      cache.orderOwners ??= {}
+      cache.firedFlags ??= {}
+    }
   } catch { /* ignora */ }
   return cache ?? resetDb()
 }

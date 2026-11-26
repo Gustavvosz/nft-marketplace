@@ -7,17 +7,27 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "audit:lighthouse": "lighthouse http://127.0.0.1:4173 --config-path=./lighthouse.config.cjs --output=json --output=html --output-path=./lighthouse/reports/lh-report",
+    "audit:lighthouse:mobile": "lighthouse http://127.0.0.1:4173 --form-factor=mobile --screenEmulation.mobile --screenEmulation.width=390 --screenEmulation.height=844 --screenEmulation.deviceScaleFactor=2 --output=json --output=html --output-path=./lighthouse/reports/mobile-lh-report"
   },
   "dependencies": {
     "@fontsource-variable/roboto-mono": "^5.3.0",
+    "@radix-ui/react-dialog": "^1.3.1",
+    "@radix-ui/react-slot": "^1.5.0",
     "@tanstack/react-query": "^5.108.3",
     "@tanstack/react-router": "^1.170.46",
     "axios": "^1.21.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "decimal.js": "^10.6.0",
+    "lucide-react": "^1.81.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "socket.io-client": "^4.8.4"
+    "socket.io-client": "^4.8.4",
+    "tailwind-merge": "^3.7.1"
   },
   "devDependencies": {
     "@mswjs/socket.io-binding": "^0.2.0",

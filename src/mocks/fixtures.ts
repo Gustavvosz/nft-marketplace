@@ -1,10 +1,10 @@
 import type { Category, Network, Nft, Wallet } from '@/api/types'
 
 export const IMAGES = {
-  emerald: '/images/emerald-ape.png',
-  sage: '/images/sage-nomad.png',
-  ivory: '/images/ivory-baron.png',
-  golden: '/images/golden-beat.png',
+  emerald: `${import.meta.env.BASE_URL}images/emerald-ape.png`,
+  sage: `${import.meta.env.BASE_URL}images/sage-nomad.png`,
+  ivory: `${import.meta.env.BASE_URL}images/ivory-baron.png`,
+  golden: `${import.meta.env.BASE_URL}images/golden-beat.png`,
 }
 
 /** Credenciais ficticias (documentar no README). */
