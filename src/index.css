@@ -1,1 +1,43 @@
 @import "tailwindcss";
+@import "@fontsource-variable/roboto-mono";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Roboto Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-bg: #140c0a;
+  --color-surface: #231815;
+  --color-surface-2: #2e211c;
+  --color-border: #4a3326;
+  --color-copper: #d08b4e;
+  --color-copper-strong: #e39a5a;
+  --color-text: #f5ece4;
+  --color-muted: #c9a27e;
+  --color-danger: #ff8a6b;
+  --color-success: #7fd19a;
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-copper-strong);
+  outline-offset: 2px;
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--color-surface) 25%, var(--color-surface-2) 50%, var(--color-surface) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+  * { scroll-behavior: auto !important; }
+}
